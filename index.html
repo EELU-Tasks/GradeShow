@@ -1,100 +1,85 @@
 
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <meta
-    name="description"
-    content="Algorithm Analysis and Design student grade lookup portal"
-  >
-
-  <title>Student Grade Lookup | Algorithm Analysis and Design</title>
+  <title>Algorithm Analysis and Design - Student Grades</title>
 
   <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
 </head>
 
 <body>
-  <main class="page-shell">
+  <header class="site-header">
+    <div class="container">
+      <h1>Egyptian E-Learning University</h1>
+      <p>Student Grade Portal</p>
+      <p class="course-name">Algorithm Analysis and Design</p>
+    </div>
+  </header>
 
-    <!-- University branding -->
-    <header class="brand">
-      <div class="brand-mark" aria-hidden="true">E</div>
+  <main class="container">
+    <section class="lookup-card">
+      <h2>Check Your Grades</h2>
 
-      <div>
-        <p class="eyebrow">Egyptian E-Learning University</p>
-        <h1>Algorithm Analysis and Design</h1>
-        <p class="subtitle">Student Grade Lookup Portal</p>
-      </div>
-    </header>
-
-    <!-- Grade lookup form -->
-    <section class="lookup-card" aria-labelledby="lookup-title">
-
-      <h2 id="lookup-title">Check Your Grades</h2>
-
-      <p class="card-description">
-        Enter your Student ID to view your published grades.
+      <p class="description">
+        Enter your Student ID to view your published assessment grades.
       </p>
 
-      <form id="lookup-form" novalidate>
-
+      <form id="lookup-form">
         <label for="student-id">Student ID</label>
 
-        <div class="input-row">
-          <input
-            id="student-id"
-            name="studentId"
-            type="text"
-            inputmode="text"
-            autocomplete="off"
-            autocapitalize="off"
-            spellcheck="false"
-            placeholder="e.g. 240001"
-            required
-            maxlength="64"
-          >
+        <input
+          type="text"
+          id="student-id"
+          name="studentId"
+          placeholder="Enter your Student ID"
+          maxlength="64"
+          autocomplete="off"
+          required
+        >
 
-          <button id="show-button" type="submit">
-            Show Grades
-          </button>
-        </div>
-
-        <p class="hint">
-          Enter your ID exactly as provided by the university.
-        </p>
-
+        <button type="submit" id="show-button">
+          Show Grades
+        </button>
       </form>
 
-      <!-- Status messages -->
       <div
         id="status"
         class="status"
         role="status"
         aria-live="polite"
-        hidden
       ></div>
-
-      <!-- Quiz and assignment results -->
-      <section
-        id="results"
-        class="results"
-        aria-live="polite"
-        hidden
-      ></section>
-
     </section>
 
-    <!-- Footer -->
-    <footer>
+    <section id="student-info" class="student-info" hidden>
+      <h2>Student Information</h2>
       <p>
-        For grade-related questions, contact the course teaching assistant.
+        <strong>Student ID:</strong>
+        <span id="display-student-id"></span>
       </p>
-    </footer>
+      <p>
+        <strong>Student Name:</strong>
+        <span id="display-student-name"></span>
+      </p>
+    </section>
 
+    <section id="results" class="results-section" hidden>
+      <h2>Assessment Grades</h2>
+
+      <div id="assessment-list" class="assessment-list"></div>
+
+      <p id="updated-at" class="updated-at"></p>
+    </section>
   </main>
 
-  <script src="script.js"></script>
+  <footer class="site-footer">
+    <div class="container">
+      <p>Egyptian E-Learning University</p>
+      <p>Algorithm Analysis and Design</p>
+    </div>
+  </footer>
 </body>
 </html>
