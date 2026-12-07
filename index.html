@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Discrete Mathematics Quiz Results</title>
+    <script src="https://cdn.jsdelivr.net/npm/xlsx/dist/xlsx.full.min.js"></script>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: "Segoe UI", Tahoma, sans-serif;
+        }
+
+        body {
+            background: #f3f5f9;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        .header {
+            background: white;
+            text-align: center;
+            padding: 20px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .logo {
+            height: 80px;
+            width: auto;
+        }
+
+        .container {
+            width: 95%;
+            max-width: 800px;
+            margin: 40px auto;
+            background: white;
+            padding: 35px;
+            border-radius: 12px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.05);
+            flex-grow: 1;
+        }
+
+        h2 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+
+        .description {
+            text-align: center;
+            color: #666;
+            margin-bottom: 30px;
+        }
+
+        /* Loading Spinner */
+        #loader {
+            text-align: center;
+            color: #3498db;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        .search-box {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 40px;
+        }
+
+        input {
+            padding: 12px 20px;
+            width: 300px;
+            border: 2px solid #e0e4e8;
+            border-radius: 8px;
+            font-size: 16px;
+            outline: none;
+        }
+
+        button {
+            padding: 12px 30px;
+            background: #3498db;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        #resultTable {
+            width: 100%;
+            border-collapse: collapse;
+            display: none;
+        }
+
+        #resultTable th, #resultTable td {
+            padding: 15px;
+            border: 1px solid #eee;
+            text-align: center;
+        }
+
+        #resultTable th { background: #f8f9fa; }
+
+        .grade-val {
+            font-weight: bold;
+            color: #27ae60;
+            font-size: 1.2em;
+        }
+
+        #message {
+            text-align: center;
+            margin-top: 20px;
+            color: #e74c3c;
+        }
+
+        .footer {
+            background: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            font-size: 14px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="header">
+        <img src="logo.png" alt="Logo" class="logo">
+    </div>
+
+    <div class="container">
+        <h2>Discrete Mathematics Quiz 1 Results</h2>
+        <p class="description">Enter your Student ID to check your results</p>
+
+        <div id="loader">Loading database, please wait...</div>
+
+        <div class="search-box">
+            <input type="text" id="studentID" placeholder="Enter ID..." onkeypress="if(event.keyCode==13) searchStudent()">
+            <button onclick="searchStudent()">Search</button>
+        </div>
+
+        <p id="message"></p>
+
+        <table id="resultTable">
+            <thead>
+                <tr>
+                    <th>Student Name</th>
+                    <th>Group</th>
+                    <th>Grade / 10</th>
+                </tr>
+            </thead>
+            <tbody id="tableBody"></tbody>
+        </table>
+    </div>
+
+    <div class="footer">
+        Egyptian E-Learning University (EELU)<br>
+        Faculty of Computers & Information Technology
+    </div>
+
+    <script>
+        let studentsData = [];
+
+        // Automatically fetch and read the Excel file on page load
+        window.onload = function() {
+            fetch('students.xlsx')
+                .then(res => {
+                    if (!res.ok) throw new Error("Excel file not found!");
+                    return res.arrayBuffer();
+                })
+                .then(data => {
+                    const workbook = XLSX.read(data, { type: 'array' });
+                    const firstSheet = workbook.Sheets[workbook.SheetNames[0]];
+                    studentsData = XLSX.utils.sheet_to_json(firstSheet);
+                    
+                    document.getElementById('loader').innerText = "Database Ready ✅";
+                    setTimeout(() => document.getElementById('loader').style.display = 'none', 2000);
+                })
+                .catch(err => {
+                    document.getElementById('loader').innerText = "Error: students.xlsx file not found!";
+                    document.getElementById('loader').style.color = "red";
+                    console.error(err);
+                });
+        };
+
+        function searchStudent() {
+            const id = document.getElementById("studentID").value.trim();
+            const message = document.getElementById("message");
+            const table = document.getElementById("resultTable");
+            const tableBody = document.getElementById("tableBody");
+
+            message.innerText = "";
+            table.style.display = "none";
+
+            if (studentsData.length === 0) {
+                alert("Database is still loading or file is missing.");
+                return;
+            }
+
+            // Look for student in the loaded data
+            const student = studentsData.find(s => String(s.ID) === id);
+
+            if (student) {
+                table.style.display = "table";
+                tableBody.innerHTML = `
+                    <tr>
+                        <td>${student.Name || 'N/A'}</td>
+                        <td>${student.Group || 'N/A'}</td>
+                        <td class="grade-val">${student.Grade || '0'}</td>
+                    </tr>
+                `;
+            } else {
+                message.innerText = "ID not found. Please try again.";
+            }
+        }
+    </script>
+</body>
+</html>
